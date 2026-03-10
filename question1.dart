@@ -1,4 +1,4 @@
-// Question 1: Basic Data Types & Functions (Difficulty: 1/5) ⭐
+// Question 1 
 /**
  * EXPECTED OUTPUT:
  * Name: John Doe, Age: 25, Height: 5.9, Is Student: true

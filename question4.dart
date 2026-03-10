@@ -1,23 +1,4 @@
-// Question 4: Inheritance & Polymorphism (Difficulty: 4/5) ⭐⭐⭐⭐
-/**
- * EXPECTED OUTPUT:
- * Vehicle Info: 2020 Toyota Camry (4 doors)
- * Starting the car engine...
- * Stopping the car engine...
- * 
- * Vehicle Info: 2021 Honda CBR (Has windshield: true)
- * Starting the motorcycle engine...
- * Stopping the motorcycle engine...
- * 
- * Car age: <Value> years
- * Motorcycle age: <Value> years
- */
-
-// 1. Abstract Class Vehicle:
-//    - Properties: String brand, String model, int year
-//    - Abstract method: void start()
-//    - Abstract method: void stop()
-//    - Concrete method: void displayInfo()
+// Question 4: Inheritance & Polymorphism
 abstract class Vehicle {
   String brand;
   String model;
@@ -25,26 +6,19 @@ abstract class Vehicle {
 
   Vehicle(this.brand, this.model, this.year);
 
-  // Abstract methods
   void start();
   void stop();
 
-  // Concrete method
   void displayInfo() {
     print("Vehicle Info: $year $brand $model");
   }
 
-  // Add a method to calculate vehicle age (current year - vehicle year)
   int calculateAge() {
     int currentYear = DateTime.now().year;
     return currentYear - year;
   }
 }
 
-// 2. Concrete Classes:
-//    - Car extends Vehicle
-//      - Additional property: int numberOfDoors
-//      - Override start() and stop() methods
 class Car extends Vehicle {
   int numberOfDoors;
 
@@ -67,9 +41,6 @@ class Car extends Vehicle {
   }
 }
 
-//    - Motorcycle extends Vehicle
-//      - Additional property: bool hasWindshield
-//      - Override start() and stop() methods
 class Motorcycle extends Vehicle {
   bool hasWindshield;
 
@@ -90,30 +61,4 @@ class Motorcycle extends Vehicle {
   void displayInfo() {
     print("Vehicle Info: $year $brand $model (Has windshield: $hasWindshield)");
   }
-}
-
-void main() {
-  // 3. Create a list of vehicles and demonstrate polymorphism by calling start(), stop(), and displayInfo() on each vehicle
-  
-  // Create a list containing one Car and one Motorcycle
-  List<Vehicle> vehicles = [
-    Car("Toyota", "Camry", 2020, 4),
-    Motorcycle("Honda", "CBR", 2021, true)
-  ];
-
-  // Loop through the list and call displayInfo(), start(), and stop()
-  for (Vehicle vehicle in vehicles) {
-    vehicle.displayInfo();
-    vehicle.start();
-    vehicle.stop();
-    print(""); // Empty line for spacing
-  }
-
-  // Print the age of each vehicle using calculateAge()
-  // Access specific vehicles from the list
-  Car car = vehicles[0] as Car;
-  Motorcycle motorcycle = vehicles[1] as Motorcycle;
-  
-  print("Car age: ${car.calculateAge()} years");
-  print("Motorcycle age: ${motorcycle.calculateAge()} years");
 }

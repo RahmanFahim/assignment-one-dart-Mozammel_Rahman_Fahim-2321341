@@ -1,4 +1,4 @@
-// Question 2: Collections & Control Flow (Difficulty: 2/5) ⭐⭐
+// Question 2
 /**
  * EXPECTED OUTPUT:
  * Student Scores: {Alice: <random>, Bob: <random>, ...}
